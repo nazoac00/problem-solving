@@ -12,10 +12,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: leanprover/lean-action@f061402b660e0c34644504b324e830f2991d4865 # v1.6.1
         with:
+          lake-package-directory: cologne
           auto-config: "false"
           build: "false"
           test: "false"
           lint: "false"
           use-mathlib-cache: "true"
       - name: Verify the general theorem and replay the proofs
+        working-directory: cologne
         run: sh scripts/verify.sh --full
